@@ -337,3 +337,66 @@ body.estimator-body .estimator-main {
     color: #ffffff !important;
     transform: translateY(-2px);
 }
+
+/* Installation address form */
+#estimatorLeadForm .econ-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;}
+#estimatorLeadForm .econ-contact-grid .input-wrap{min-width:0;}
+#estimatorLeadForm .econ-contact-grid input{min-width:0;width:100%;}
+#estimatorLeadForm textarea,#estimatorLeadForm select{width:100%;box-sizing:border-box;border:1px solid #ded6c7;border-radius:10px;padding:14px;background:#fff;color:#202020;font:inherit;}
+#estimatorLeadForm textarea{resize:vertical;}
+.econ-location-box{border:1px solid #e4d9b8;border-radius:12px;padding:14px;margin:8px 0 18px;background:#fcf8ed;}
+.econ-location-box p{font-size:13px;margin:7px 0;}.econ-location-btn{border:1px solid #a17a0a;color:#795b08;background:white;border-radius:8px;padding:10px 12px;font:inherit;cursor:pointer;}.econ-location-btn:disabled{opacity:.6;}
+@media(max-width:600px){#estimatorLeadForm .econ-contact-grid{grid-template-columns:1fr;gap:0;}}
+
+/* Compact estimator: one navigation bar, no technical location UI. */
+.estimate-language-slot{display:flex;justify-content:flex-end;padding:6px 16px;background:#fff;}
+body.estimator-body .estimate-language-slot .econ-language-switcher{position:static!important;inset:auto!important;transform:none!important;display:inline-flex!important;margin:0!important;}
+body.estimator-body .estimate-language-slot .econ-lang-btn{font-size:11px!important;min-width:30px!important;min-height:25px!important;padding:3px 7px!important;}
+.econ-location-box{padding:0;margin:0 0 10px;border:0;background:none;}
+.econ-location-box p:empty{display:none;}
+.econ-location-box p{font-size:12px;margin:4px 0;}
+@media(max-width:800px){
+ body.estimator-body .estimator-page{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;}
+ body.estimator-body .mobile-estimator-bar{position:fixed!important;bottom:0!important;top:auto!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;box-sizing:border-box;z-index:1000!important;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important;margin:0!important;background:#fff;transform:none!important;}
+ body.estimator-body .mobile-estimator-bar[style*="display: none"]{display:none!important;}
+ .estimator-page .step-bottom .estimator-next,.estimator-page .step-bottom .estimator-back,.estimator-page .reveal-estimate-btn{display:none!important;}
+ .estimator-page .step-bottom{margin:8px 0!important;padding:0!important;border:0!important;}
+ .estimator-page .step-bottom:not(:has(.selection-status)){display:none!important;}
+ body.estimator-body .estimator-progress-wrapper{padding:5px 0!important;}
+ body.estimator-body .estimator-main{padding-top:10px!important;}
+ body.estimator-body .step-heading{margin-bottom:10px!important;}
+ body.estimator-body .step-heading h2{font-size:21px!important;line-height:1.22!important;margin:5px 0!important;}
+ .estimator-page .layout-options{gap:8px!important;}
+ .estimator-page .layout-visual{height:83px!important;}
+ .estimator-page .kitchen-shape{transform:scale(.58)!important;}
+ .estimator-page .layout-option-content{padding:8px 10px!important;}
+ .estimator-page .layout-option-content h3{font-size:14px!important;min-height:0!important;margin:3px 0 6px!important;}
+ .estimator-page .layout-select-text,.estimator-page .layout-number{font-size:11px!important;}
+ .estimator-page .measurement-layout,.estimator-page .quote-grid{gap:10px!important;}
+ .estimator-page .measurement-preview,.estimator-page .quote-form-card,.estimator-page .quote-summary-card{padding:12px!important;}
+ .estimator-page .measurement-diagram{height:105px!important;}
+ .estimator-page .diagram-l{transform:scale(.62);}
+ .estimator-page .running-total{padding-top:6px!important;gap:4px!important;}
+ .estimator-page .running-total strong{font-size:22px!important;}
+ .estimator-page .measurement-controls{padding:0!important;}
+ .estimator-page .measurement-title,.estimator-page .measurement-note{margin-bottom:6px!important;}
+ .estimator-page .measurement-title h3{font-size:16px!important;}
+ .estimator-page .measurement-note{padding:6px!important;}
+ .estimator-page .measurement-note p,.estimator-page .measurement-help{font-size:12px!important;line-height:1.4!important;}
+ .estimator-page .dimension-field{padding:5px 0!important;}
+ .estimator-page .dimension-input button{height:38px!important;}
+ .estimator-page .finish-grid{gap:8px!important;}
+ .estimator-page .finish-card{padding:12px!important;}
+ .estimator-page .finish-card h3{font-size:18px!important;margin:5px 0!important;}
+ .estimator-page .quote-summary h2{font-size:21px!important;margin:4px 0!important;}
+ .estimator-page .summary-row{padding:5px 0!important;font-size:12px!important;}
+ .estimator-page .whatsapp-form-intro{font-size:12px!important;line-height:1.4!important;margin-bottom:8px!important;}
+ #estimatorLeadForm .econ-contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+ #estimatorLeadForm .form-field{margin-bottom:8px!important;}
+ #estimatorLeadForm .form-field label{font-size:12px!important;margin-bottom:4px!important;}
+ #estimatorLeadForm input,#estimatorLeadForm textarea,#estimatorLeadForm select{font-size:16px!important;}
+ #estimatorLeadForm textarea,#estimatorLeadForm select{padding:8px!important;}
+ #estimatorLeadForm .input-wrap{padding:0 6px!important;min-width:0;}
+ #estimatorLeadForm .input-wrap input{min-width:0;width:100%;padding:8px 3px!important;}
+ #estimatorLeadForm .input-wrap i{display:none;}
+}

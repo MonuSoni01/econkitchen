@@ -14,6 +14,35 @@ function init() {
   const layoutCards = [...document.querySelectorAll('[data-layout]')];
   const finishCards = [...document.querySelectorAll('[data-finish]')];
   const form = $('estimatorLeadForm');
+  let kitchenLocation = null;
+  let locationRequest = 0;
+  const locationButton = $('useKitchenLocation');
+  const locationStatus = $('kitchenLocationStatus');
+  function clearLocation() {
+    locationRequest++;
+    kitchenLocation = null;
+    locationButton.disabled = false;
+    locationStatus.textContent = '';
+    $('clearKitchenLocation').hidden = true;
+  }
+  $('clearKitchenLocation').addEventListener('click', clearLocation);
+  locationButton.addEventListener('click', () => {
+    if (!navigator.geolocation || !window.isSecureContext) { locationStatus.textContent = 'Location unavailable. Please enter your address manually.'; return; }
+    const request = ++locationRequest;
+    locationButton.disabled = true;
+    locationStatus.textContent = 'Requesting location permission…';
+    navigator.geolocation.getCurrentPosition(position => {
+      if (request !== locationRequest) return;
+      kitchenLocation = {latitude: position.coords.latitude, longitude: position.coords.longitude, accuracy: position.coords.accuracy};
+      locationButton.disabled = false;
+      $('clearKitchenLocation').hidden = false;
+      locationStatus.textContent = 'Location shared.';
+    }, () => {
+      if (request !== locationRequest) return;
+      locationButton.disabled = false;
+      locationStatus.textContent = 'Location could not be captured. You can enter your address manually.';
+    }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
+  });
   $('customerPhone').addEventListener('input', function () {
     let number = this.value.replace(/\D/g, '');
 
@@ -152,10 +181,10 @@ function init() {
   function updateMobile() {
     $('mobileStepCount').textContent = `STEP ${state.step} OF 4`;
     $('mobileBack').style.visibility = state.step === 1 ? 'hidden' : 'visible';
-    $('mobileNext').style.visibility = state.step === 4 ? 'hidden' : 'visible';
+    $('mobileNext').style.visibility = 'visible';
     $('mobileNext').disabled = state.saving || (state.step === 1 && !state.layout) ||
       (state.step === 2 && !validDimensions()) || (state.step === 3 && !state.finish);
-    $('mobileNext').textContent = state.step === 3 ? 'YOUR DETAILS →' : 'NEXT →';
+    $('mobileNext').textContent = state.step === 4 ? 'SUBMIT' : 'NEXT →';
   }
   function showStep(step, scroll = true) {
     state.step = step;
@@ -264,7 +293,7 @@ function init() {
   }));
   document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', next));
   document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => { goBack(Number(button.dataset.back)); }));
-  $('mobileNext').addEventListener('click', next);
+  $('mobileNext').addEventListener('click', () => { if (state.step === 4) form.requestSubmit(); else next(); });
   $('mobileBack').addEventListener('click', () => { if (state.step > 1) goBack(state.step - 1); });
   for (const key of ['A', 'B', 'C']) $('dimension' + key).addEventListener('input', refreshDimensions);
   document.querySelectorAll('.dimension-plus,.dimension-minus').forEach(button => button.addEventListener('click', () => {
@@ -340,14 +369,9 @@ function init() {
 
     $('customerPhone').value = phone;
     if (!/^[6-9]\d{9}$/.test(phone)) { $('formMessage').textContent = 'Enter a valid 10-digit Indian mobile number.'; $('customerPhone').focus(); return; }
-    const email = $('customerEmail').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-  $("formMessage").textContent = "Enter a valid email address.";
-  $("customerEmail").focus();
-  return;
-}
-    const name = $('customerName').value.trim(), city = $('customerCity').value.trim();
-    if (!name || !city) { $('formMessage').textContent = 'Enter your name and city.'; return; }
+    const name = $('customerName').value.trim(), city = '';
+    const address = $('customerAddress').value.trim(), pincode = $('customerPincode').value.trim(), customerState = $('customerState').value;
+    if (!name || !address || !customerState || !/^[1-9]\d{5}$/.test(pincode)) { $('formMessage').textContent = 'Enter your name and complete installation address.'; return; }
     const data = {
   formId: "kitchen_making_requirement",
   leadType: "calculator",
@@ -356,8 +380,15 @@ function init() {
 
   name,
   phone,
-  email,
+  email: "",
   city,
+  address,
+  state: customerState,
+  pincode,
+  latitude: kitchenLocation?.latitude ?? null,
+  longitude: kitchenLocation?.longitude ?? null,
+  locationAccuracy: kitchenLocation?.accuracy ?? null,
+  locationUrl: kitchenLocation ? `https://www.google.com/maps?q=${kitchenLocation.latitude},${kitchenLocation.longitude}` : "",
 
   whatsapp: form.elements.whatsapp.checked,
 
@@ -401,6 +432,7 @@ function init() {
         "Your details could not be saved. Please try again.";
     } finally {
       state.saving = false;
+      updateMobile();
     }
   });
   $('startAgain').addEventListener('click', () => {
@@ -408,6 +440,7 @@ function init() {
     if (state.saved && !state.saved.sheetSynced && !window.confirm('Google Sheet sync is unconfirmed. Start a new requirement anyway?')) return;
     state.saved = null; state.layout = null; state.finish = null;
     form.reset();
+    clearLocation();
     layoutCards.forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed', 'false'); });
     finishCards.forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed', 'false'); });
     $('layoutNext').disabled = true; $('finishNext').disabled = true;

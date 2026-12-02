@@ -35,10 +35,11 @@
     <!-- FORM STYLES -->
     <link rel="stylesheet" href="/assets/css/get.css?v=20261025-2">
 
-    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261025-2">
+    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261203-compact">
 </head>
 
 <body class="estimator-body">
+    <div id="econLanguageSlot" class="estimate-language-slot"></div>
     <main class="estimator-page">
 
         <section class="estimator-progress-wrapper">
@@ -627,7 +628,8 @@
 
                                 <form id="estimatorLeadForm" autocomplete="on">
 
-                                    <!-- NAME -->
+                                    <div class="econ-contact-grid">
+<!-- NAME -->
                                     <div class="form-field">
 
                                         <label for="customerName">
@@ -666,44 +668,20 @@
 
                                     </div>
 
-                                    <!-- EMAIL -->
-                                    <div class="form-field">
-
-                                        <label for="customerEmail">
-                                            Email Address
-                                        </label>
-
-                                        <div class="input-wrap">
-
-                                            <i class="fa-regular fa-envelope"></i>
-
-                                            <input type="email" id="customerEmail" name="email" autocomplete="email"
-                                                maxlength="160" placeholder="you@example.com" required>
-
-                                        </div>
-
                                     </div>
+<div class="econ-location-box">
 
-                                    <!-- CITY -->
-                                    <div class="form-field">
+  <button type="button" id="useKitchenLocation" class="econ-location-btn"><i class="fa-solid fa-location-crosshairs"></i> Use my location</button>
+  <p id="kitchenLocationStatus" role="status" aria-live="polite"></p>
+  <button type="button" id="clearKitchenLocation" hidden>Remove shared location</button>
+</div>
+<div class="form-field"><label for="customerAddress">Full Address</label><textarea id="customerAddress" name="address" autocomplete="street-address" rows="2" maxlength="500" placeholder="House / flat, street, locality or landmark" required></textarea></div>
+<div class="econ-contact-grid">
 
-                                        <label for="customerCity">
-                                            City
-                                        </label>
-
-                                        <div class="input-wrap">
-
-                                            <i class="fa-solid fa-location-dot"></i>
-
-                                            <input type="text" id="customerCity" name="city"
-                                                autocomplete="address-level2" maxlength="100"
-                                                placeholder="Enter your city" required>
-
-                                        </div>
-
-                                    </div>
-
-                                    <!-- CONSENT -->
+<div class="form-field"><label for="customerPincode">PIN Code</label><div class="input-wrap"><input id="customerPincode" name="pincode" autocomplete="postal-code" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="6-digit PIN" required></div></div>
+</div>
+<div class="form-field"><label for="customerState">State / Union Territory</label><select id="customerState" name="state" autocomplete="address-level1" required><option value="">Select state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div>
+<!-- CONSENT -->
                                     <label class="whatsapp-check">
 
                                         <input type="checkbox" name="whatsapp" checked>
@@ -737,7 +715,7 @@
                         </div>
                         <div class="step-bottom quote-bottom">
                             <button class="estimator-back" data-back="3" type="button">
-                                ← BACK TO MAKING
+                                ← BACK
                             </button>
                         </div>
                     </section>
@@ -969,7 +947,7 @@
 
     </script>
 
-    <script type="module" src="/assets/js/getEstimate.js">
+    <script type="module" src="/assets/js/getEstimate.js?v=20261203-compact">
     </script>
 
     <script src="/assets/js/translator.js"></script>
