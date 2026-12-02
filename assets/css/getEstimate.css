@@ -411,3 +411,12 @@ body.estimator-body .estimate-language-slot .econ-lang-btn{font-size:11px!import
 #estimatorLeadForm .econ-location-box p{margin:6px 2px 0;line-height:1.4;}
 #estimatorLeadForm .input-wrap input{flex:1;min-width:0;}
 #estimatorLeadForm .country-code{flex-shrink:0;}
+
+#estimatorLeadForm .econ-location-actions{align-items:center;}
+#estimatorLeadForm .econ-location-actions button{margin:0!important;align-self:center;}
+.econ-address-label{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.econ-address-label label{flex:1;margin:0!important;}
+#speakAddress,#addressSpeechLanguage{border:1px solid #dfd3b5;border-radius:7px;background:#fff;color:#795b08;padding:6px 8px;font-size:12px!important;min-height:34px;width:auto;}
+#speakAddress[aria-pressed=true]{background:#f3e3a8;}
+#addressSpeechStatus{font-size:12px;margin:4px 0;}
+#addressSpeechStatus:empty{display:none;}

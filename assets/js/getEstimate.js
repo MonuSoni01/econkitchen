@@ -55,7 +55,7 @@ function init() {
         const response = await fetch(SHEET_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reverse_geocode',latitude:kitchenLocation.latitude,longitude:kitchenLocation.longitude}),signal:controller.signal});
         const result = await response.json();
         if (request !== locationRequest) return;
-        if (!response.ok || !result.ok) throw new Error('Address lookup unavailable');
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Address lookup unavailable');
         const aliases = {'national capital territory of delhi':'Delhi','nct of delhi':'Delhi','new delhi':'Delhi','orissa':'Odisha','uttaranchal':'Uttarakhand','pondicherry':'Puducherry','andaman and nicobar':'Andaman and Nicobar Islands'};
         const raw = String(result.state || '').trim();
         const normalized = aliases[raw.toLowerCase()] || raw;
@@ -66,9 +66,9 @@ function init() {
             $(id).value = values[id]; autoFilled[id] = values[id];
           }
         }
-        locationStatus.textContent = 'Please review your address and add house / flat details if needed.';
+        locationStatus.textContent = addressFields.every(id => $(id).value) ? '✓ Location & address updated. Please verify.' : 'Address found. Please complete any missing details.';
       } catch (error) {
-        if (request === locationRequest) locationStatus.textContent = 'Location shared. Please enter your address manually.';
+        if (request === locationRequest) { console.warn('ECON address lookup:', error.message); locationStatus.textContent = 'Location saved. Address lookup unavailable. Tap location to retry or enter address.'; }
       } finally {
         clearTimeout(timer);
         if (request === locationRequest) locationButton.disabled = false;
@@ -78,6 +78,22 @@ function init() {
       locationButton.disabled = false;
       locationStatus.textContent = 'Location unavailable. Enter your address manually.';
     }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
+  });
+  const speechButton = $('speakAddress');
+  const speechStatus = $('addressSpeechStatus');
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  speechButton.addEventListener('click', () => {
+    if (!Speech) { speechStatus.textContent = 'Voice input is unavailable in this browser. Use your keyboard microphone or type.'; return; }
+    if (recognition) { recognition.stop(); return; }
+    const r = new Speech(); recognition = r;
+    r.lang = $('addressSpeechLanguage').value;
+    r.interimResults = false; r.continuous = false;
+    r.onstart = () => { speechStatus.textContent = 'Listening…'; speechButton.setAttribute('aria-pressed','true'); };
+    r.onresult = event => { const field = $('customerAddress'); const spoken = event.results[event.resultIndex][0].transcript; field.value = (field.value.trim() + ' ' + spoken).trim().slice(0,500); field.dispatchEvent(new Event('input',{bubbles:true})); speechStatus.textContent = 'Address added. Please verify.'; };
+    r.onerror = () => { speechStatus.textContent = 'Voice input unavailable. Please type or try again.'; };
+    r.onend = () => { recognition = null; speechButton.setAttribute('aria-pressed','false'); if (speechStatus.textContent === 'Listening…') speechStatus.textContent = ''; };
+    try { r.start(); } catch(e) { recognition = null; speechStatus.textContent = 'Could not start microphone.'; }
   });
   $('customerPhone').addEventListener('input', function () {
     let number = this.value.replace(/\D/g, '');

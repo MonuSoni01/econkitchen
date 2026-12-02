@@ -35,7 +35,7 @@
     <!-- FORM STYLES -->
     <link rel="stylesheet" href="/assets/css/get.css?v=20261025-2">
 
-    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261203-compact">
+    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261203-location-v2">
 </head>
 
 <body class="estimator-body">
@@ -676,7 +676,7 @@
   </div>
   <p id="kitchenLocationStatus" role="status" aria-live="polite"></p>
 </div>
-<div class="form-field"><label for="customerAddress">Full Address</label><textarea id="customerAddress" name="address" autocomplete="street-address" rows="2" maxlength="500" placeholder="House / flat, street, locality or landmark" required></textarea></div>
+<div class="form-field"><div class="econ-address-label"><label for="customerAddress">Full Address</label><button type="button" id="speakAddress" aria-label="Speak address" title="Speak address"><i class="fa-solid fa-microphone" aria-hidden="true"></i> Speak</button><select id="addressSpeechLanguage" aria-label="Speech language"><option value="hi-IN">हिंदी</option><option value="en-IN">EN</option></select></div><p id="addressSpeechStatus" role="status" aria-live="polite"></p><textarea id="customerAddress" name="address" autocomplete="street-address" rows="2" maxlength="500" placeholder="House / flat, street, locality or landmark" required></textarea></div>
 <div class="econ-contact-grid">
 
 <div class="form-field"><label for="customerPincode">PIN Code</label><div class="input-wrap"><input id="customerPincode" name="pincode" autocomplete="postal-code" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="6-digit PIN" required></div></div>
@@ -948,7 +948,7 @@
 
     </script>
 
-    <script type="module" src="/assets/js/getEstimate.js?v=20261203-compact">
+    <script type="module" src="/assets/js/getEstimate.js?v=20261203-location-v2">
     </script>
 
     <script src="/assets/js/translator.js"></script>
