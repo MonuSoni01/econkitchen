@@ -400,3 +400,14 @@ body.estimator-body .estimate-language-slot .econ-lang-btn{font-size:11px!import
  #estimatorLeadForm .input-wrap input{min-width:0;width:100%;padding:8px 3px!important;}
  #estimatorLeadForm .input-wrap i{display:none;}
 }
+
+/* Final contact form refinement */
+#estimatorLeadForm .econ-contact-grid{grid-template-columns:minmax(0,1fr);gap:0;}
+#estimatorLeadForm .econ-location-box{background:#faf6e9;border:1px solid #e8ddbf;border-radius:12px;padding:9px;margin:8px 0 14px;}
+.econ-location-actions{display:flex;align-items:center;gap:8px;}
+#useKitchenLocation{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;background:#fff;}
+#clearKitchenLocation{flex:0 0 44px;height:44px;border:1px solid #dfd3b5;border-radius:8px;background:#fff;color:#795b08;cursor:pointer;}
+#clearKitchenLocation[hidden]{display:none!important;}
+#estimatorLeadForm .econ-location-box p{margin:6px 2px 0;line-height:1.4;}
+#estimatorLeadForm .input-wrap input{flex:1;min-width:0;}
+#estimatorLeadForm .country-code{flex-shrink:0;}

@@ -670,10 +670,11 @@
 
                                     </div>
 <div class="econ-location-box">
-
-  <button type="button" id="useKitchenLocation" class="econ-location-btn"><i class="fa-solid fa-location-crosshairs"></i> Use my location</button>
+  <div class="econ-location-actions">
+    <button type="button" id="useKitchenLocation" class="econ-location-btn"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="locationButtonLabel">Use my location</span></button>
+    <button type="button" id="clearKitchenLocation" aria-label="Remove shared location" title="Remove shared location" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </div>
   <p id="kitchenLocationStatus" role="status" aria-live="polite"></p>
-  <button type="button" id="clearKitchenLocation" hidden>Remove shared location</button>
 </div>
 <div class="form-field"><label for="customerAddress">Full Address</label><textarea id="customerAddress" name="address" autocomplete="street-address" rows="2" maxlength="500" placeholder="House / flat, street, locality or landmark" required></textarea></div>
 <div class="econ-contact-grid">

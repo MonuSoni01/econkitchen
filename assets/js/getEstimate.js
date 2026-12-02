@@ -18,29 +18,65 @@ function init() {
   let locationRequest = 0;
   const locationButton = $('useKitchenLocation');
   const locationStatus = $('kitchenLocationStatus');
+  const locationLabel = $('locationButtonLabel');
+  const addressFields = ['customerAddress', 'customerPincode', 'customerState'];
+  let lookupController = null;
+  let autoFilled = {};
   function clearLocation() {
     locationRequest++;
+    lookupController?.abort();
     kitchenLocation = null;
+    for (const id of addressFields) {
+      if (autoFilled[id] && $(id).value === autoFilled[id]) $(id).value = '';
+    }
+    autoFilled = {};
     locationButton.disabled = false;
+    locationLabel.textContent = 'Use my location';
     locationStatus.textContent = '';
     $('clearKitchenLocation').hidden = true;
   }
   $('clearKitchenLocation').addEventListener('click', clearLocation);
   locationButton.addEventListener('click', () => {
-    if (!navigator.geolocation || !window.isSecureContext) { locationStatus.textContent = 'Location unavailable. Please enter your address manually.'; return; }
+    if (!navigator.geolocation || !window.isSecureContext) { locationStatus.textContent = 'Location unavailable. Enter your address manually.'; return; }
     const request = ++locationRequest;
     locationButton.disabled = true;
     locationStatus.textContent = 'Requesting location permission…';
-    navigator.geolocation.getCurrentPosition(position => {
+    const original = Object.fromEntries(addressFields.map(id => [id, $(id).value]));
+    navigator.geolocation.getCurrentPosition(async position => {
       if (request !== locationRequest) return;
       kitchenLocation = {latitude: position.coords.latitude, longitude: position.coords.longitude, accuracy: position.coords.accuracy};
-      locationButton.disabled = false;
       $('clearKitchenLocation').hidden = false;
-      locationStatus.textContent = 'Location shared.';
+      locationLabel.textContent = 'Location shared';
+      locationStatus.textContent = 'Finding your address…';
+      const controller = new AbortController();
+      lookupController = controller;
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(SHEET_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reverse_geocode',latitude:kitchenLocation.latitude,longitude:kitchenLocation.longitude}),signal:controller.signal});
+        const result = await response.json();
+        if (request !== locationRequest) return;
+        if (!response.ok || !result.ok) throw new Error('Address lookup unavailable');
+        const aliases = {'national capital territory of delhi':'Delhi','nct of delhi':'Delhi','new delhi':'Delhi','orissa':'Odisha','uttaranchal':'Uttarakhand','pondicherry':'Puducherry','andaman and nicobar':'Andaman and Nicobar Islands'};
+        const raw = String(result.state || '').trim();
+        const normalized = aliases[raw.toLowerCase()] || raw;
+        const stateOption = [...$('customerState').options].find(o => o.value.toLowerCase() === normalized.toLowerCase());
+        const values = {customerAddress:String(result.address || '').slice(0,500),customerPincode:/^[1-9]\d{5}$/.test(String(result.pincode))?String(result.pincode):'',customerState:stateOption?.value || ''};
+        for (const id of addressFields) {
+          if (values[id] && $(id).value === original[id] && (!original[id] || original[id] === autoFilled[id])) {
+            $(id).value = values[id]; autoFilled[id] = values[id];
+          }
+        }
+        locationStatus.textContent = 'Please review your address and add house / flat details if needed.';
+      } catch (error) {
+        if (request === locationRequest) locationStatus.textContent = 'Location shared. Please enter your address manually.';
+      } finally {
+        clearTimeout(timer);
+        if (request === locationRequest) locationButton.disabled = false;
+      }
     }, () => {
       if (request !== locationRequest) return;
       locationButton.disabled = false;
-      locationStatus.textContent = 'Location could not be captured. You can enter your address manually.';
+      locationStatus.textContent = 'Location unavailable. Enter your address manually.';
     }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
   });
   $('customerPhone').addEventListener('input', function () {
