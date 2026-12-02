@@ -26,6 +26,9 @@ function init() {
   });
   const state = { step: 1, layout: null, finish: null, saving: false, sheetBusy: false, saved: null };
 
+  let presetFinish = null;
+  let prefillPending = true;
+
   async function loadWhatsAppPrefill() {
   const token = new URLSearchParams(
     window.location.search
@@ -70,6 +73,13 @@ function init() {
 
     if (!result.ok || !result.customer) return;
 
+    const making = String(result.customer.making_preference || "").trim().toLowerCase();
+    if (["carpenter", "factory"].includes(making)) {
+      presetFinish = making;
+      applyPresetFinish();
+      if (state.step === 3) showStep(4);
+    }
+
     const phone = String(result.customer.phone || "");
     const name = String(result.customer.name || "").trim();
 
@@ -91,7 +101,7 @@ function init() {
   }
 }
 
-loadWhatsAppPrefill();
+
 
   function walls() { return calculatorConfig.layouts[state.layout]?.walls || []; }
   function dimensions() {
@@ -211,10 +221,28 @@ loadWhatsAppPrefill();
       });
     }
   }
-  function next() {
+  function applyPresetFinish() {
+    if (!presetFinish) return;
+    const card = finishCards.find(item => item.dataset.finish === presetFinish);
+    if (card) card.click();
+  }
+  function goBack(step) {
+    if (!state.saving) showStep(presetFinish && step === 3 ? 2 : step);
+  }
+  async function next() {
     if (state.saving) return;
     if (state.step === 1 && !state.layout) return;
     if (state.step === 2 && !validDimensions(true)) return;
+    if (state.step === 2) {
+      if (prefillPending) {
+        await prefillPromise;
+        if (state.saving || state.step !== 2 || !validDimensions(true)) return;
+      }
+      if (presetFinish) {
+        applyPresetFinish();
+        if (state.finish === presetFinish) { showStep(4); return; }
+      }
+    }
     if (state.step === 3 && !state.finish) return;
     if (state.step < 4) showStep(state.step + 1);
   }
@@ -227,7 +255,7 @@ loadWhatsAppPrefill();
     refreshDimensions();
   }));
   finishCards.forEach(card => card.addEventListener('click', () => {
-    if (state.saving || !FINISHES[card.dataset.finish]) return;
+    if (state.saving || !FINISHES[card.dataset.finish] || (presetFinish && card.dataset.finish !== presetFinish)) return;
     state.finish = card.dataset.finish;
     finishCards.forEach(item => { const selected = item === card; item.classList.toggle('selected', selected); item.setAttribute('aria-pressed', String(selected)); });
     $('finishSelection').textContent = FINISHES[state.finish];
@@ -235,9 +263,9 @@ loadWhatsAppPrefill();
     updateSummary(); updateMobile();
   }));
   document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', next));
-  document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => { if (!state.saving) showStep(Number(button.dataset.back)); }));
+  document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => { goBack(Number(button.dataset.back)); }));
   $('mobileNext').addEventListener('click', next);
-  $('mobileBack').addEventListener('click', () => { if (!state.saving && state.step > 1) showStep(state.step - 1); });
+  $('mobileBack').addEventListener('click', () => { if (state.step > 1) goBack(state.step - 1); });
   for (const key of ['A', 'B', 'C']) $('dimension' + key).addEventListener('input', refreshDimensions);
   document.querySelectorAll('.dimension-plus,.dimension-minus').forEach(button => button.addEventListener('click', () => {
     if (state.saving) return;
@@ -386,9 +414,11 @@ loadWhatsAppPrefill();
     $('layoutSelection').textContent = 'Select a kitchen layout';
     $('finishSelection').textContent = 'Select your making preference';
     $('formMessage').textContent = '';
+    applyPresetFinish();
     refreshDimensions(); showStep(1);
   });
   showStep(1, false); refreshDimensions();
+  const prefillPromise = loadWhatsAppPrefill().finally(() => { prefillPending = false; });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
 else init();
