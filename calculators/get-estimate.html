@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap"
         rel="stylesheet">
 
     <!-- SAME SHARED STYLES AS YOUR MAIN WEBSITE -->
@@ -35,7 +35,211 @@
     <!-- FORM STYLES -->
     <link rel="stylesheet" href="/assets/css/get.css?v=20261025-2">
 
-    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261203-location-v2">
+    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261203-location-v3">
+    <style>
+        /* =====================================
+   ECON - PIN CODE & CITY TWO COLUMN
+===================================== */
+/* =========================================
+   ECON KITCHEN - STEP 03 COMPACT MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    /* Step heading */
+    #finishStep .step-heading {
+        margin-bottom: 12px !important;
+    }
+
+    #finishStep .step-heading h2 {
+        font-size: 20px !important;
+        line-height: 1.25 !important;
+        margin: 6px 0 0 !important;
+    }
+
+    #finishStep .step-count {
+        font-size: 11px !important;
+    }
+
+    /* Both making preference cards */
+    #finishStep .finish-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    #finishStep .finish-card {
+        padding: 12px 14px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        border-radius: 14px !important;
+        gap: 0 !important;
+    }
+
+    /* Carpenter / Factory title */
+    #finishStep .package-level {
+        font-size: 11px !important;
+        letter-spacing: 0.6px !important;
+        padding-right: 30px;
+    }
+
+    #finishStep .package-head {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #finishStep .package-head h3 {
+        font-size: 16px !important;
+        line-height: 1.25 !important;
+        margin: 5px 0 !important;
+    }
+
+    #finishStep .package-head p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        margin: 0 !important;
+    }
+
+    /* Divider */
+    #finishStep .package-divider {
+        margin: 9px 0 !important;
+    }
+
+    /* Features */
+    #finishStep .finish-card ul {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 5px 12px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    #finishStep .finish-card li {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Selection circle */
+    #finishStep .package-check {
+        width: 23px !important;
+        height: 23px !important;
+        top: 12px !important;
+        right: 12px !important;
+        font-size: 11px !important;
+    }
+
+    /* Remove duplicate select text */
+    #finishStep .package-select {
+        display: none !important;
+    }
+
+    /* Remove extra selection summary on mobile */
+    #finishStep .package-summary {
+        display: none !important;
+    }
+
+    /* Only use existing bottom navigation */
+    #finishStep .step-bottom {
+        display: none !important;
+    }
+}
+.econ-pincode-city-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+    width: 100%;
+    align-items: start;
+}
+
+.econ-pincode-city-grid .form-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.econ-pincode-city-grid .input-wrap {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.econ-pincode-city-grid input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 767px) {
+
+    .econ-pincode-city-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+    }
+
+    .econ-pincode-city-grid input {
+        font-size: 14px;
+    }
+
+    .econ-pincode-city-grid label {
+        font-size: 12px;
+        font-weight: 600;
+    }
+}
+    
+/* Compact success screen only */
+#estimateResult { padding-bottom: 24px !important; }
+#estimateResult [hidden] { display: none !important; }
+#estimateResult .result-success { margin-bottom: 10px !important; }
+#estimateResult .success-icon { width: 52px !important; height: 52px !important; margin-bottom: 8px !important; }
+#estimateResult .result-heading { margin: 10px 0 16px !important; }
+#estimateResult .result-heading h2 { font-size: 25px !important; line-height: 1.25; margin: 8px 0 !important; }
+#estimateResult .result-heading p, #estimateResult .result-heading span { font-size: 14px !important; line-height: 1.4; }
+#estimateResult .result-disclaimer { display: flex; align-items: flex-start; gap: 7px; padding: 12px !important; margin: 12px 0 16px !important; }
+#estimateResult .result-disclaimer p { font-size: 12px !important; line-height: 1.5; margin: 0 !important; }
+#estimateResult .result-details { padding: 16px !important; margin-bottom: 16px !important; }
+#estimateResult .result-detail-row { padding: 12px 0 !important; gap: 8px; }
+#estimateResult .result-detail-row span, #estimateResult .result-detail-row strong { font-size: 12px !important; }
+#estimateResult .sheet-status:empty { display: none; }
+#estimateResult .compact-result-actions { margin: 16px 0 0 !important; padding: 0 !important; }
+#estimateResult .result-action-row { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+#estimateResult .result-secondary { display: flex !important; align-items: center; justify-content: center; gap: 5px; min-height: 48px; padding: 10px 4px !important; border-radius: 8px; font-size: 12px !important; font-weight: 600; text-transform: none !important; white-space: nowrap; min-width: 0; }
+#estimateResult .result-secondary span { font-size: inherit !important; white-space: nowrap; }
+#estimateResult .result-whatsapp { background: #25D366 !important; border-color: #25D366 !important; color: white !important; }
+@media(max-width: 380px) { #estimateResult .result-secondary { font-size: 10px !important; gap: 4px; } }
+
+    
+/* ECON - Final typography and contact screen cleanup */
+#finishStep .package-level {
+    font-weight: 800 !important;
+    font-size: 15px !important;
+    letter-spacing: .5px !important;
+}
+#finishStep .package-head h3 {
+    font-weight: 700 !important;
+}
+body:has(#quoteStep.active) .estimator-progress-wrapper,
+body:has(#estimateResult.active) .estimator-progress-wrapper,
+#estimateResult #resultMeta,
+#quoteStep .whatsapp-form-intro,
+#quoteStep .privacy-note {
+    display: none !important;
+}
+
+
+/* Final success screen: one CTA and floating language control. */
+#estimateResult .compact-result-actions { display: block !important; width: 100%; }
+#estimateResult .result-action-row { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; width: 100%; }
+#estimateResult #resultWhatsApp { width: 100% !important; box-sizing: border-box; min-height: 52px; font-size: 15px !important; font-weight: 700 !important; border-radius: 10px; }
+body.estimator-body:has(#estimateResult.active) #econLanguageSlot { position: absolute !important; top: 10px; right: 16px; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; z-index: 1000; }
+body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom: 20px !important; }
+#estimateResult.active { padding-top: 40px !important; }
+#finishStep .package-level { font-weight: 800 !important; font-size: 16px !important; }
+#finishStep .package-head h3 { font-weight: 800 !important; }
+
+</style>
+
 </head>
 
 <body class="estimator-body">
@@ -629,60 +833,150 @@
                                 <form id="estimatorLeadForm" autocomplete="on">
 
                                     <div class="econ-contact-grid">
-<!-- NAME -->
-                                    <div class="form-field">
+                                        <!-- NAME -->
+                                        <div class="form-field">
 
-                                        <label for="customerName">
-                                            Your Name
-                                        </label>
+                                            <label for="customerName">
+                                                Your Name
+                                            </label>
 
-                                        <div class="input-wrap">
+                                            <div class="input-wrap">
 
-                                            <i class="fa-regular fa-user"></i>
+                                                <i class="fa-regular fa-user"></i>
 
-                                            <input type="text" id="customerName" name="name" autocomplete="name"
-                                                maxlength="100" placeholder="Enter your full name" required>
+                                                <input type="text" id="customerName" name="name" autocomplete="name"
+                                                    maxlength="100" placeholder="Enter your full name" required>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- WHATSAPP NUMBER -->
+                                        <div class="form-field">
+
+                                            <label for="customerPhone">
+                                                WhatsApp Number
+                                            </label>
+
+                                            <div class="input-wrap">
+
+                                                <span class="country-code">+91</span>
+
+                                                <input type="tel" id="customerPhone" name="phone"
+                                                    autocomplete="tel-national" inputmode="numeric" maxlength="10"
+                                                    minlength="10" pattern="[6-9][0-9]{9}"
+                                                    placeholder="10-digit WhatsApp number"
+                                                    title="Enter a valid 10-digit Indian mobile number" required>
+
+                                            </div>
 
                                         </div>
 
                                     </div>
-
-                                    <!-- WHATSAPP NUMBER -->
-                                    <div class="form-field">
-
-                                        <label for="customerPhone">
-                                            WhatsApp Number
-                                        </label>
-
-                                        <div class="input-wrap">
-
-                                            <span class="country-code">+91</span>
-
-                                            <input type="tel" id="customerPhone" name="phone"
-                                                autocomplete="tel-national" inputmode="numeric" maxlength="10"
-                                                minlength="10" pattern="[6-9][0-9]{9}"
-                                                placeholder="10-digit WhatsApp number"
-                                                title="Enter a valid 10-digit Indian mobile number" required>
-
+                                    <div class="econ-location-box">
+                                        <div class="econ-location-actions">
+                                            <button type="button" id="useKitchenLocation" class="econ-location-btn"><i
+                                                    class="fa-solid fa-location-dot" aria-hidden="true"></i> <span
+                                                    id="locationButtonLabel">Use my location</span></button>
+                                            <button type="button" id="clearKitchenLocation"
+                                                aria-label="Remove shared location" title="Remove shared location"
+                                                hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                                         </div>
-
+                                        <p id="kitchenLocationStatus" role="status" aria-live="polite"></p>
                                     </div>
-
+                                    <div class="form-field">
+                                        <div class="econ-address-label"><label for="customerAddress">Full
+                                                Address</label><button type="button" id="speakAddress"
+                                                aria-label="Speak address" title="Speak address"><i
+                                                    class="fa-solid fa-microphone" aria-hidden="true"></i>
+                                                Speak</button><select id="addressSpeechLanguage"
+                                                aria-label="Speech language">
+                                                <option value="hi-IN">हिंदी</option>
+                                                <option value="en-IN">EN</option>
+                                            </select></div>
+                                        <p id="addressSpeechStatus" role="status" aria-live="polite"></p><textarea
+                                            id="customerAddress" name="address" autocomplete="street-address" rows="2"
+                                            maxlength="500" placeholder="House / flat, street, locality or landmark"
+                                            required></textarea>
                                     </div>
-<div class="econ-location-box">
-  <div class="econ-location-actions">
-    <button type="button" id="useKitchenLocation" class="econ-location-btn"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="locationButtonLabel">Use my location</span></button>
-    <button type="button" id="clearKitchenLocation" aria-label="Remove shared location" title="Remove shared location" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-  </div>
-  <p id="kitchenLocationStatus" role="status" aria-live="polite"></p>
-</div>
-<div class="form-field"><div class="econ-address-label"><label for="customerAddress">Full Address</label><button type="button" id="speakAddress" aria-label="Speak address" title="Speak address"><i class="fa-solid fa-microphone" aria-hidden="true"></i> Speak</button><select id="addressSpeechLanguage" aria-label="Speech language"><option value="hi-IN">हिंदी</option><option value="en-IN">EN</option></select></div><p id="addressSpeechStatus" role="status" aria-live="polite"></p><textarea id="customerAddress" name="address" autocomplete="street-address" rows="2" maxlength="500" placeholder="House / flat, street, locality or landmark" required></textarea></div>
-<div class="econ-contact-grid">
+                                    <div class="econ-contact-grid"><!-- PIN CODE & CITY -->
+<div class="econ-pincode-city-grid">
 
-<div class="form-field"><label for="customerPincode">PIN Code</label><div class="input-wrap"><input id="customerPincode" name="pincode" autocomplete="postal-code" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="6-digit PIN" required></div></div>
+    <!-- PIN CODE -->
+    <div class="form-field">
+        <label for="customerPincode">PIN Code</label>
+
+        <div class="input-wrap">
+            <input type="text"
+                id="customerPincode"
+                name="pincode"
+                autocomplete="postal-code"
+                inputmode="numeric"
+                maxlength="6"
+                pattern="[1-9][0-9]{5}"
+                placeholder="6-digit PIN"
+                required>
+        </div>
+    </div>
+
+    <!-- CITY -->
+    <div class="form-field">
+        <label for="customerCity">City</label>
+
+        <div class="input-wrap">
+            <input type="text"
+                id="customerCity"
+                name="city"
+                autocomplete="address-level2"
+                maxlength="100"
+                placeholder="Enter your city"
+                required>
+        </div>
+    </div>
+
 </div>
-<div class="form-field"><label for="customerState">State / Union Territory</label><select id="customerState" name="state" autocomplete="address-level1" required><option value="">Select state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div>
-<!-- CONSENT -->
+                                    <div class="form-field"><label for="customerState">State / Union
+                                            Territory</label><select id="customerState" name="state"
+                                            autocomplete="address-level1" required>
+                                            <option value="">Select state</option>
+                                            <option>Andaman and Nicobar Islands</option>
+                                            <option>Andhra Pradesh</option>
+                                            <option>Arunachal Pradesh</option>
+                                            <option>Assam</option>
+                                            <option>Bihar</option>
+                                            <option>Chandigarh</option>
+                                            <option>Chhattisgarh</option>
+                                            <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                                            <option>Delhi</option>
+                                            <option>Goa</option>
+                                            <option>Gujarat</option>
+                                            <option>Haryana</option>
+                                            <option>Himachal Pradesh</option>
+                                            <option>Jammu and Kashmir</option>
+                                            <option>Jharkhand</option>
+                                            <option>Karnataka</option>
+                                            <option>Kerala</option>
+                                            <option>Ladakh</option>
+                                            <option>Lakshadweep</option>
+                                            <option>Madhya Pradesh</option>
+                                            <option>Maharashtra</option>
+                                            <option>Manipur</option>
+                                            <option>Meghalaya</option>
+                                            <option>Mizoram</option>
+                                            <option>Nagaland</option>
+                                            <option>Odisha</option>
+                                            <option>Puducherry</option>
+                                            <option>Punjab</option>
+                                            <option>Rajasthan</option>
+                                            <option>Sikkim</option>
+                                            <option>Tamil Nadu</option>
+                                            <option>Telangana</option>
+                                            <option>Tripura</option>
+                                            <option>Uttar Pradesh</option>
+                                            <option>Uttarakhand</option>
+                                            <option>West Bengal</option>
+                                        </select></div>
+                                    <!-- CONSENT -->
                                     <label class="whatsapp-check">
 
                                         <input type="checkbox" name="whatsapp" checked>
@@ -767,8 +1061,7 @@
                             <i class="fa-solid fa-circle-info">
                             </i>
                             <p>
-                                Our team can now review your layout, measurements and making preference. This submission
-                                is not a final quotation.
+                                Our team will review your details. This is not a final quotation.
                             </p>
                         </div>
                         <div class="result-details">
@@ -812,7 +1105,7 @@
                                     —
                                 </strong>
                             </div>
-                            <div class="result-detail-row">
+                            <div class="result-detail-row" hidden>
                                 <span>
                                     Request ID
                                 </span>
@@ -826,101 +1119,12 @@
                                 RETRY SHEET SYNC
                             </button>
                         </div>
-                        <div class="accurate-quote">
-                            <span class="accurate-label">
-                                WHAT HAPPENS NEXT?
-                            </span>
-                            <h3>
-                                Let's design it
-                                <em>
-                                    around your home.
-                                </em>
-                            </h3>
-                            <p>
-                                Our team will help with the next steps and discuss your kitchen requirements.
-                            </p>
-
-                            <div class="result-actions">
-
-                                <!-- Submit Another Requirement -->
-                                <button class="result-primary" id="startAgain" type="button">
-                                    SUBMIT ANOTHER REQUIREMENT
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-
-                                <!-- Two Action Buttons -->
-                                <div class="result-action-row">
-
-                                    <!-- Talk To A Designer -->
-                                    <a class="result-secondary" href="tel:+917900300456">
-                                        <i class="fa-solid fa-phone"></i>
-                                        <span>TALK TO A DESIGNER</span>
-                                    </a>
-
-                                    <!-- Back To WhatsApp -->
-                                    <a class="result-secondary result-whatsapp" href="https://wa.me/917900300456">
-                                        <i class="fa-brands fa-whatsapp"></i>
-                                        <span>BACK TO WHATSAPP</span>
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-                        <div class="why-econ">
-                            <div class="why-econ-heading">
-                                <span>
-                                    WHY ECON
-                                </span>
-                                <h3>
-                                    Designed with care.
-                                    <em>
-                                        Delivered with confidence.
-                                    </em>
-                                </h3>
-                            </div>
-                            <div class="why-econ-grid">
-                                <div class="why-item">
-                                    <i class="fa-solid fa-pen-ruler">
-                                    </i>
-                                    <strong>
-                                        Customisable
-                                    </strong>
-                                    <span>
-                                        Designs
-                                    </span>
-                                </div>
-                                <div class="why-item">
-                                    <i class="fa-solid fa-screwdriver-wrench">
-                                    </i>
-                                    <strong>
-                                        Premium
-                                    </strong>
-                                    <span>
-                                        Hardware
-                                    </span>
-                                </div>
-                                <div class="why-item">
-                                    <i class="fa-solid fa-clipboard-check">
-                                    </i>
-                                    <strong>
-                                        Quality
-                                    </strong>
-                                    <span>
-                                        Checks
-                                    </span>
-                                </div>
-                                <div class="why-item">
-                                    <i class="fa-solid fa-house-circle-check">
-                                    </i>
-                                    <strong>
-                                        End-to-End
-                                    </strong>
-                                    <span>
-                                        Support
-                                    </span>
-                                </div>
+                        <div class="result-actions compact-result-actions">
+                            <button id="startAgain" type="button" hidden>Submit another requirement</button>
+                            <div class="result-action-row">
+                                <a class="result-secondary result-whatsapp" id="resultWhatsApp" href="https://wa.me/917900300456">
+                                    <i class="fa-brands fa-whatsapp"></i><span>Back to WhatsApp</span>
+                                </a>
                             </div>
                         </div>
                     </section>
@@ -946,6 +1150,24 @@
         </button>
     </div>
 
+    <script>
+        // Reuse the actual saved request ID written by the existing estimator.
+        (() => {
+            const id = document.getElementById('resultId');
+            const link = document.getElementById('resultWhatsApp');
+            function updateWhatsAppLink() {
+                const requestId = id.textContent.trim();
+                if (!requestId || requestId === '—') return false;
+                const message = `Hello ECON Kitchen,\n\nI would like to receive my final kitchen estimate and quotation.\n\nRequest ID: ${requestId}\n\nThank you!`;
+                link.href = 'https://wa.me/917900300456?text=' + encodeURIComponent(message);
+                return true;
+            }
+            new MutationObserver(updateWhatsAppLink).observe(id, { childList: true, characterData: true, subtree: true });
+            link.addEventListener('click', event => {
+                if (!updateWhatsAppLink()) { event.preventDefault(); alert('Please wait until your request is saved.'); }
+            });
+            updateWhatsAppLink();
+        })();
     </script>
 
     <script type="module" src="/assets/js/getEstimate.js?v=20261203-location-v2">
