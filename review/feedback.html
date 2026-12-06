@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Project Feedback | ECON Kitchen</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <div class="brand-inner">
+      <a href="https://econkitchens.netlify.app/" aria-label="ECON Kitchen home">
+        <img src="assets/logo.png" alt="ECON Kitchen" class="logo" width="2048" height="750">
+      </a>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch to dark theme" title="Change theme">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div class="page intro-inner">
+        <h1>How was your <span class="highlight">ECON Kitchen</span> experience?</h1>
+        <p>Tell us how your project turned out, from design to installation.</p>
+      </div>
+    </div>
+
+    <form id="feedbackForm" class="page card">
+      <section aria-labelledby="projectTitle">
+        <div class="section-title"><h2 id="projectTitle">Your project</h2></div>
+        <div class="grid">
+          <div>
+            <label for="clientName">Full name <b>*</b></label>
+            <input id="clientName" required maxlength="120" autocomplete="name">
+          </div>
+          <div>
+            <label for="city">Project city <b>*</b></label>
+            <input id="city" required maxlength="100" autocomplete="address-level2">
+          </div>
+          <div>
+            <label for="service">Project type <b>*</b></label>
+            <select id="service" required>
+              <option value="">Select your project</option>
+              <option value="Modular Kitchen">Modular Kitchen</option>
+              <option value="Wardrobe">Wardrobe</option>
+              <option value="Full Home Interior">Full Home Interior</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="projectReference">Project reference <span class="optional">Optional</span></label>
+            <input id="projectReference" maxlength="120" placeholder="From your quotation or invoice">
+          </div>
+        </div>
+        <label for="otherServiceText" id="otherServiceLabel" hidden>Project type details <b>*</b></label>
+        <input id="otherServiceText" hidden maxlength="120">
+      </section>
+
+      <section aria-labelledby="experienceTitle">
+        <div class="section-title"><h2 id="experienceTitle">Your experience</h2></div>
+        <fieldset>
+          <legend>Overall rating <b>*</b></legend>
+          <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5" aria-label="5 stars" required>
+            <label for="star5" title="5 stars" aria-hidden="true">★</label>
+            <input type="radio" id="star4" name="rating" value="4" aria-label="4 stars">
+            <label for="star4" title="4 stars" aria-hidden="true">★</label>
+            <input type="radio" id="star3" name="rating" value="3" aria-label="3 stars">
+            <label for="star3" title="3 stars" aria-hidden="true">★</label>
+            <input type="radio" id="star2" name="rating" value="2" aria-label="2 stars">
+            <label for="star2" title="2 stars" aria-hidden="true">★</label>
+            <input type="radio" id="star1" name="rating" value="1" aria-label="1 star">
+            <label for="star1" title="1 star" aria-hidden="true">★</label>
+          </div>
+          <div id="ratingText" class="rating-text" aria-live="polite">Select your rating</div>
+        </fieldset>
+        <label for="likesText">Tell us about your experience <b>*</b></label>
+        <textarea id="likesText" rows="4" required maxlength="4000" placeholder="How was the design, finish, storage, installation or support?"></textarea>
+        <label for="suggestionsText">What could we improve? <span class="optional">Optional</span></label>
+        <textarea id="suggestionsText" rows="3" maxlength="4000" placeholder="Anything we could have done better?"></textarea>
+      </section>
+
+      <section aria-labelledby="mediaTitle">
+        <div class="section-title"><h2 id="mediaTitle">Photos and video</h2><span class="optional">Optional</span></div>
+        <div class="video-box">
+          <h3>Live project photos</h3>
+          <p class="hint">Use your camera to share up to 3 photos of your finished kitchen or interiors.</p>
+          <div class="video-actions">
+            <button type="button" class="file-button" id="openPhotoCamera">Take a live photo</button>
+          </div>
+          <ul id="photoList" class="photo-list" aria-label="Captured project photos"></ul>
+          <p id="photoCount" class="hint" aria-live="polite"></p>
+        </div>
+        <div class="video-box">
+          <h3>Video testimonial</h3>
+          <p class="hint">Record up to 60 seconds, or choose an MP4, MOV or WebM video up to 10 MB.</p>
+          <div class="video-actions">
+            <button type="button" class="file-button" id="openCamera">Record a video</button>
+            <button type="button" class="file-button" id="chooseVideo">Choose a video</button>
+            <input type="file" id="videoUpload" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+          </div>
+          <p id="videoFileName" class="hint" aria-live="polite"></p>
+          <video id="videoPreview" controls playsinline hidden></video>
+          <button type="button" id="removeVideo" class="text-button" hidden>Remove video</button>
+        </div>
+
+        <dialog id="cameraPanel" class="camera-panel" aria-labelledby="cameraTitle">
+          <h3 id="cameraTitle">Camera</h3>
+          <video id="cameraLive" autoplay muted playsinline></video>
+          <div class="camera-controls">
+            <button type="button" class="file-button" id="capturePhoto" hidden>Capture photo</button>
+            <button type="button" class="file-button" id="startRecording" hidden>Start recording</button>
+            <button type="button" class="file-button" id="stopRecording" hidden>Stop and use video</button>
+            <button type="button" class="file-button" id="cancelCamera">Close camera</button>
+          </div>
+          <p id="cameraStatus" class="hint" role="status"></p>
+        </dialog>
+      </section>
+
+      <label class="consent">
+        <input type="checkbox" id="marketingConsent">
+        <span>I give ECON Kitchen permission to use my name, feedback and attached media in its website, social media and marketing materials. <strong>Optional. Leave unchecked to submit feedback for internal use.</strong></span>
+      </label>
+
+      <p id="previewNotice" class="preview-notice" hidden>Preview mode. Submissions stay on this page and are discarded when you close or reload it.</p>
+      <div id="formStatus" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      <button id="submitBtn" class="submit" type="submit">Send feedback</button>
+      <p class="hint footer-note">Fields marked * are required.</p>
+    </form>
+  </main>
+</body>
+</html>
