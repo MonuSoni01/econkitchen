@@ -420,3 +420,17 @@ body.estimator-body .estimate-language-slot .econ-lang-btn{font-size:11px!import
 #speakAddress[aria-pressed=true]{background:#f3e3a8;}
 #addressSpeechStatus{font-size:12px;margin:4px 0;}
 #addressSpeechStatus:empty{display:none;}
+
+/* Clean contact form */
+#estimatorLeadForm { display:flex; flex-direction:column; gap:12px; }
+#estimatorLeadForm .econ-contact-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+#estimatorLeadForm .econ-pincode-city-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#estimatorLeadForm .form-field { min-width:0; margin:0; }
+#estimatorLeadForm .form-field label { display:block; font-size:14px; font-weight:600; margin-bottom:7px; }
+#estimatorLeadForm input:not([type=checkbox]), #estimatorLeadForm select { min-height:44px; font-size:15px; }
+#customerAddress { width:100%; min-height:76px; padding:12px; font-size:15px; box-sizing:border-box; resize:vertical; }
+#estimatorLeadForm .whatsapp-check { margin:4px 0; }
+#estimatorLeadForm .whatsapp-check span { font-size:12px; }
+body.material-mode #makingProgress, body.material-mode #makingProgressLine { display:none!important; }
+body.material-mode .summary-item:has(#finalFinish), body.material-mode .summary-item:has(#resultFinish) { display:none!important; }
+body.material-mode #makingSummaryRow, body.material-mode #makingResultRow { display:none!important; }

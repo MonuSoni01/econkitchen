@@ -6,95 +6,113 @@ import calculatorConfig from './calculator-config.js';
 
 const SHEET_URL = window.ECON_FINISH_SHEET_URL ||
   'https://script.google.com/macros/s/AKfycbynNr5q4BC3JCiZu8nChTDG7r5ZyWrzDV8uIeYRBtmZ2EEQ6gUwzVqtYQ4pgd0zyMk/exec';
-const FINISHES = { carpenter: 'Carpenter Made', factory: 'Factory Finish' };
+const FINISHES = {
+    carpenter: 'Carpenter Made',
+    factory: 'Factory Finish'
+};
+
+const URL_PARAMS = new URLSearchParams(
+    window.location.search
+);
+
+const IS_MATERIAL_MODE =
+    URL_PARAMS.get('mode') === 'material';
 
 function init() {
   const $ = id => document.getElementById(id);
+  const form = $('estimatorLeadForm');
   const panels = [...document.querySelectorAll('.estimator-step')];
   const layoutCards = [...document.querySelectorAll('[data-layout]')];
   const finishCards = [...document.querySelectorAll('[data-finish]')];
-  const form = $('estimatorLeadForm');
-  let kitchenLocation = null;
-  let locationRequest = 0;
-  const locationButton = $('useKitchenLocation');
-  const locationStatus = $('kitchenLocationStatus');
-  const locationLabel = $('locationButtonLabel');
-  const addressFields = ['customerAddress', 'customerPincode', 'customerState'];
-  let lookupController = null;
-  let autoFilled = {};
-  function clearLocation() {
-    locationRequest++;
+  if (IS_MATERIAL_MODE) {
+
+    document.body.classList.add('material-mode');
+
+    $('measurementNext').textContent = 'NEXT →';
+
+    $('layoutStep')
+        .querySelector('.step-count')
+        .textContent = 'STEP 01 / 03';
+
+    $('measurementStep')
+        .querySelector('.step-count')
+        .textContent = 'STEP 02 / 03';
+
+    $('quoteStep')
+        .querySelector('.step-count')
+        .textContent = 'STEP 03 / 03';
+
+    const detailsProgress = document.querySelector(
+        '[data-progress="4"]'
+    );
+
+    detailsProgress
+        .querySelector('.progress-number span')
+        .textContent = '03';
+
+    detailsProgress
+        .querySelector('.progress-copy small')
+        .textContent = 'STEP 03';
+}
+  const pin = $('customerPincode'), cityField = $('customerCity'), stateField = $('customerState');
+  let lookupTimer, lookupController, lookupVersion = 0;
+  let autoCity = '', autoState = '';
+  const norm = v => String(v || '').trim().toLowerCase();
+  function cancelAddressLookup() {
+    clearTimeout(lookupTimer);
     lookupController?.abort();
-    kitchenLocation = null;
-    for (const id of addressFields) {
-      if (autoFilled[id] && $(id).value === autoFilled[id]) $(id).value = '';
-    }
-    autoFilled = {};
-    locationButton.disabled = false;
-    locationLabel.textContent = 'Use my location';
-    locationStatus.textContent = '';
-    $('clearKitchenLocation').hidden = true;
+    lookupVersion++;
   }
-  $('clearKitchenLocation').addEventListener('click', clearLocation);
-  locationButton.addEventListener('click', () => {
-    if (!navigator.geolocation || !window.isSecureContext) { locationStatus.textContent = 'Location unavailable. Enter your address manually.'; return; }
-    const request = ++locationRequest;
-    locationButton.disabled = true;
-    locationStatus.textContent = 'Requesting location permission…';
-    const original = Object.fromEntries(addressFields.map(id => [id, $(id).value]));
-    navigator.geolocation.getCurrentPosition(async position => {
-      if (request !== locationRequest) return;
-      kitchenLocation = {latitude: position.coords.latitude, longitude: position.coords.longitude, accuracy: position.coords.accuracy};
-      $('clearKitchenLocation').hidden = false;
-      locationLabel.textContent = 'Location shared';
-      locationStatus.textContent = 'Finding your address…';
+  function setPostalState(value) {
+    const alias = {orissa:'Odisha',uttaranchal:'Uttarakhand',pondicherry:'Puducherry','new delhi':'Delhi'};
+    const option = [...stateField.options].find(o => norm(o.value) === norm(alias[norm(value)] || value));
+    if (option) { stateField.value = option.value; autoState = option.value; }
+  }
+  function postalLookup(kind, value) {
+    cancelAddressLookup();
+    const version = lookupVersion;
+    const initialCity = cityField.value, initialState = stateField.value;
+    lookupTimer = setTimeout(async () => {
       const controller = new AbortController();
       lookupController = controller;
-      const timer = setTimeout(() => controller.abort(), 15000);
+      const timeout = setTimeout(() => controller.abort(), 8000);
       try {
-        const response = await fetch(SHEET_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reverse_geocode',latitude:kitchenLocation.latitude,longitude:kitchenLocation.longitude}),signal:controller.signal});
+        const response = await fetch('https://api.postalpincode.in/' + kind + '/' + encodeURIComponent(value), {signal:controller.signal});
+        if (!response.ok) return;
         const result = await response.json();
-        if (request !== locationRequest) return;
-        if (!response.ok || !result.ok) throw new Error(result.error || 'Address lookup unavailable');
-        const aliases = {'national capital territory of delhi':'Delhi','nct of delhi':'Delhi','new delhi':'Delhi','orissa':'Odisha','uttaranchal':'Uttarakhand','pondicherry':'Puducherry','andaman and nicobar':'Andaman and Nicobar Islands'};
-        const raw = String(result.state || '').trim();
-        const normalized = aliases[raw.toLowerCase()] || raw;
-        const stateOption = [...$('customerState').options].find(o => o.value.toLowerCase() === normalized.toLowerCase());
-        const values = {customerAddress:String(result.address || '').slice(0,500),customerPincode:/^[1-9]\d{5}$/.test(String(result.pincode))?String(result.pincode):'',customerState:stateOption?.value || ''};
-        for (const id of addressFields) {
-          if (values[id] && $(id).value === original[id] && (!original[id] || original[id] === autoFilled[id])) {
-            $(id).value = values[id]; autoFilled[id] = values[id];
-          }
+        if (version !== lookupVersion) return;
+        let offices = result?.[0]?.PostOffice || [];
+        if (!Array.isArray(offices)) return;
+        if (kind === 'postoffice') {
+          offices = offices.filter(o => norm(o.Name) === norm(value) || norm(o.District) === norm(value));
+          if (/^[1-9]\d{5}$/.test(pin.value)) offices = offices.filter(o => String(o.Pincode) === pin.value);
         }
-        locationStatus.textContent = addressFields.every(id => $(id).value) ? '✓ Location & address updated. Please verify.' : 'Address found. Please complete any missing details.';
-      } catch (error) {
-        if (request === locationRequest) { console.warn('ECON address lookup:', error.message); locationStatus.textContent = 'Location saved. Address lookup unavailable. Tap location to retry or enter address.'; }
-      } finally {
-        clearTimeout(timer);
-        if (request === locationRequest) locationButton.disabled = false;
-      }
-    }, () => {
-      if (request !== locationRequest) return;
-      locationButton.disabled = false;
-      locationStatus.textContent = 'Location unavailable. Enter your address manually.';
-    }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
+        const unique = key => [...new Set(offices.map(o => String(o[key] || '').trim()).filter(Boolean))];
+        const districts = unique('District'), states = unique('State');
+        if (kind === 'pincode' && districts.length === 1 && cityField.value === initialCity && (!initialCity || initialCity === autoCity)) {
+          cityField.value = districts[0]; autoCity = districts[0];
+        }
+        if (states.length === 1 && stateField.value === initialState && (!initialState || initialState === autoState)) setPostalState(states[0]);
+      } catch (e) {
+        if (e.name !== 'AbortError') console.warn('Postal lookup unavailable; enter address manually.');
+      } finally { clearTimeout(timeout); }
+    }, kind === 'pincode' ? 350 : 650);
+  }
+  pin.addEventListener('input', () => {
+    pin.value = pin.value.replace(/\D/g,'').slice(0,6);
+    cancelAddressLookup();
+    if (autoCity && cityField.value === autoCity) cityField.value = '';
+    if (autoState && stateField.value === autoState) stateField.value = '';
+    autoCity = ''; autoState = '';
+    if (/^[1-9]\d{5}$/.test(pin.value)) postalLookup('pincode', pin.value);
   });
-  const speechButton = $('speakAddress');
-  const speechStatus = $('addressSpeechStatus');
-  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let recognition = null;
-  speechButton.addEventListener('click', () => {
-    if (!Speech) { speechStatus.textContent = 'Voice input is unavailable in this browser. Use your keyboard microphone or type.'; return; }
-    if (recognition) { recognition.stop(); return; }
-    const r = new Speech(); recognition = r;
-    r.lang = $('addressSpeechLanguage').value;
-    r.interimResults = false; r.continuous = false;
-    r.onstart = () => { speechStatus.textContent = 'Listening…'; speechButton.setAttribute('aria-pressed','true'); };
-    r.onresult = event => { const field = $('customerAddress'); const spoken = event.results[event.resultIndex][0].transcript; field.value = (field.value.trim() + ' ' + spoken).trim().slice(0,500); field.dispatchEvent(new Event('input',{bubbles:true})); speechStatus.textContent = 'Address added. Please verify.'; };
-    r.onerror = () => { speechStatus.textContent = 'Voice input unavailable. Please type or try again.'; };
-    r.onend = () => { recognition = null; speechButton.setAttribute('aria-pressed','false'); if (speechStatus.textContent === 'Listening…') speechStatus.textContent = ''; };
-    try { r.start(); } catch(e) { recognition = null; speechStatus.textContent = 'Could not start microphone.'; }
+  cityField.addEventListener('input', () => {
+    cancelAddressLookup();
+    autoCity = '';
+    if (!/^[1-9]\d{5}$/.test(pin.value) && autoState && stateField.value === autoState) { stateField.value = ''; autoState = ''; }
+    if (cityField.value.trim().length >= 3) postalLookup('postoffice', cityField.value.trim());
   });
+  stateField.addEventListener('change', () => { autoState = ''; cancelAddressLookup(); });
   $('customerPhone').addEventListener('input', function () {
     let number = this.value.replace(/\D/g, '');
 
@@ -155,7 +173,10 @@ function init() {
     if (!result.ok || !result.customer) return;
 
     const making = String(result.customer.making_preference || "").trim().toLowerCase();
-    if (["carpenter", "factory"].includes(making)) {
+    if (
+    !IS_MATERIAL_MODE &&
+    ["carpenter", "factory"].includes(making)
+) {
       presetFinish = making;
       applyPresetFinish();
       if (state.step === 3) showStep(4);
@@ -231,7 +252,15 @@ function init() {
     updateMobile();
   }
   function updateMobile() {
-    $('mobileStepCount').textContent = `STEP ${state.step} OF 4`;
+    const visibleStep =
+    IS_MATERIAL_MODE && state.step === 4
+        ? 3
+        : state.step;
+
+const totalSteps = IS_MATERIAL_MODE ? 3 : 4;
+
+$('mobileStepCount').textContent =
+    `STEP ${visibleStep} OF ${totalSteps}`;
     $('mobileBack').style.visibility = state.step === 1 ? 'hidden' : 'visible';
     $('mobileNext').style.visibility = 'visible';
     $('mobileNext').disabled = state.saving || (state.step === 1 && !state.layout) ||
@@ -308,9 +337,20 @@ function init() {
     if (card) card.click();
   }
   function goBack(step) {
-    if (!state.saving) showStep(presetFinish && step === 3 ? 2 : step);
-  }
+
+    if (state.saving) return;
+
+    if (IS_MATERIAL_MODE && step === 3) {
+        showStep(2);
+        return;
+    }
+
+    showStep(
+        presetFinish && step === 3 ? 2 : step
+    );
+}
   async function next() {
+    
     if (state.saving) return;
     if (state.step === 1 && !state.layout) return;
     if (state.step === 2 && !validDimensions(true)) return;
@@ -319,6 +359,7 @@ function init() {
         await prefillPromise;
         if (state.saving || state.step !== 2 || !validDimensions(true)) return;
       }
+      if (IS_MATERIAL_MODE) { showStep(4); return; }
       if (presetFinish) {
         applyPresetFinish();
         if (state.finish === presetFinish) { showStep(4); return; }
@@ -371,7 +412,7 @@ function init() {
     $('resultMeasurements').textContent = data.measurements;
     $('resultRunning').textContent = `${data.runningFeet.toFixed(2)} Running Ft.`;
     $('resultFinish').textContent = data.finish;
-    $('resultMeta').textContent = `${data.finish} • ${data.layout}`;
+    $('resultMeta').textContent = `${data.finish ? data.finish + " • " : ""}${data.layout}`;
     $('sheetStatus').textContent = saved.sheetSynced
       ? ''
       : 'Saved in Firebase. Google Sheet sync is not yet confirmed.';
@@ -411,7 +452,7 @@ function init() {
     $('formMessage').textContent = '';
     if (!state.layout) return showStep(1);
     if (!validDimensions(true)) return showStep(2);
-    if (!state.finish) return showStep(3);
+    if (!IS_MATERIAL_MODE && !state.finish) return showStep(3);
     if (!form.reportValidity()) return;
     let phone = $('customerPhone').value.replace(/\D/g, '');
 
@@ -421,9 +462,9 @@ function init() {
 
     $('customerPhone').value = phone;
     if (!/^[6-9]\d{9}$/.test(phone)) { $('formMessage').textContent = 'Enter a valid 10-digit Indian mobile number.'; $('customerPhone').focus(); return; }
-    const name = $('customerName').value.trim(), city = '';
+    const name = $('customerName').value.trim(), city = $('customerCity').value.trim();
     const address = $('customerAddress').value.trim(), pincode = $('customerPincode').value.trim(), customerState = $('customerState').value;
-    if (!name || !address || !customerState || !/^[1-9]\d{5}$/.test(pincode)) { $('formMessage').textContent = 'Enter your name and complete installation address.'; return; }
+    if (!name || !address || !city || !customerState || !/^[1-9]\d{5}$/.test(pincode)) { $('formMessage').textContent = 'Enter your name and complete installation address.'; return; }
     const data = {
   formId: "kitchen_making_requirement",
   leadType: "calculator",
@@ -437,10 +478,10 @@ function init() {
   address,
   state: customerState,
   pincode,
-  latitude: kitchenLocation?.latitude ?? null,
-  longitude: kitchenLocation?.longitude ?? null,
-  locationAccuracy: kitchenLocation?.accuracy ?? null,
-  locationUrl: kitchenLocation ? `https://www.google.com/maps?q=${kitchenLocation.latitude},${kitchenLocation.longitude}` : "",
+  latitude: null,
+  longitude: null,
+  locationAccuracy: null,
+  locationUrl: "",
 
   whatsapp: form.elements.whatsapp.checked,
 
@@ -451,11 +492,12 @@ function init() {
   measurements: measurements(),
   runningFeet: length(),
 
-  finishKey: state.finish,
-  finish: FINISHES[state.finish],
-  making: state.finish,
+  mode: IS_MATERIAL_MODE ? "material" : "kitchen",
+  finishKey: IS_MATERIAL_MODE ? "" : state.finish,
+  finish: IS_MATERIAL_MODE ? "" : FINISHES[state.finish],
+  making: IS_MATERIAL_MODE ? "" : state.finish,
 
-  package: FINISHES[state.finish]
+  package: IS_MATERIAL_MODE ? "" : FINISHES[state.finish]
 };
     const fingerprint = JSON.stringify(data);
     state.saving = true;
@@ -492,7 +534,7 @@ function init() {
     if (state.saved && !state.saved.sheetSynced && !window.confirm('Google Sheet sync is unconfirmed. Start a new requirement anyway?')) return;
     state.saved = null; state.layout = null; state.finish = null;
     form.reset();
-    clearLocation();
+    cancelAddressLookup(); autoCity = ''; autoState = '';
     layoutCards.forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed', 'false'); });
     finishCards.forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed', 'false'); });
     $('layoutNext').disabled = true; $('finishNext').disabled = true;

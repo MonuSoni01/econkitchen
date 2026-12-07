@@ -35,7 +35,7 @@
     <!-- FORM STYLES -->
     <link rel="stylesheet" href="/assets/css/get.css?v=20261025-2">
 
-    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261203-location-v3">
+    <link rel="stylesheet" href="/assets/css/getEstimate.css?v=20261207-clean-v4">
     <style>
         /* =====================================
    ECON - PIN CODE & CITY TWO COLUMN
@@ -291,7 +291,7 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                         <span>
                         </span>
                     </div>
-                    <div class="progress-step" data-progress="3">
+                   <div class="progress-step" data-progress="3" id="makingProgress">
                         <div class="progress-number">
                             <span>
                                 03
@@ -308,10 +308,9 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                             </strong>
                         </div>
                     </div>
-                    <div class="progress-line">
-                        <span>
-                        </span>
-                    </div>
+                    <div class="progress-line" id="makingProgressLine">
+    <span></span>
+</div>
                     <div class="progress-step" data-progress="4">
                         <div class="progress-number">
                             <span>
@@ -649,9 +648,9 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                                 </i>
                                 BACK
                             </button>
-                            <button class="estimator-next" data-next="3" type="button">
-                                CHOOSE MAKING →
-                            </button>
+                            <button class="estimator-next" data-next="3" id="measurementNext" type="button">
+    CHOOSE MAKING →
+</button>
                         </div>
                     </section>
                     <section class="estimator-step" data-step="3" id="finishStep">
@@ -797,14 +796,14 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                                             18 Running Ft.
                                         </strong>
                                     </div>
-                                    <div class="summary-row">
-                                        <span>
-                                            Making Preference
-                                        </span>
-                                        <strong id="finalFinish">
-                                            —
-                                        </strong>
-                                    </div>
+                                    <div class="summary-row" id="makingSummaryRow">
+    <span>
+        Making Preference
+    </span>
+    <strong id="finalFinish">
+        —
+    </strong>
+</div>
                                 </div>
                             </div>
                             <div class="quote-form-card">
@@ -824,11 +823,6 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                                     </div>
 
                                 </div>
-
-                                <p class="whatsapp-form-intro">
-                                    Share your WhatsApp number so our team can send
-                                    the details and assist you with your kitchen requirement.
-                                </p>
 
                                 <form id="estimatorLeadForm" autocomplete="on">
 
@@ -873,32 +867,19 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                                         </div>
 
                                     </div>
-                                    <div class="econ-location-box">
-                                        <div class="econ-location-actions">
-                                            <button type="button" id="useKitchenLocation" class="econ-location-btn"><i
-                                                    class="fa-solid fa-location-dot" aria-hidden="true"></i> <span
-                                                    id="locationButtonLabel">Use my location</span></button>
-                                            <button type="button" id="clearKitchenLocation"
-                                                aria-label="Remove shared location" title="Remove shared location"
-                                                hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-                                        </div>
-                                        <p id="kitchenLocationStatus" role="status" aria-live="polite"></p>
-                                    </div>
-                                    <div class="form-field">
-                                        <div class="econ-address-label"><label for="customerAddress">Full
-                                                Address</label><button type="button" id="speakAddress"
-                                                aria-label="Speak address" title="Speak address"><i
-                                                    class="fa-solid fa-microphone" aria-hidden="true"></i>
-                                                Speak</button><select id="addressSpeechLanguage"
-                                                aria-label="Speech language">
-                                                <option value="hi-IN">हिंदी</option>
-                                                <option value="en-IN">EN</option>
-                                            </select></div>
-                                        <p id="addressSpeechStatus" role="status" aria-live="polite"></p><textarea
-                                            id="customerAddress" name="address" autocomplete="street-address" rows="2"
-                                            maxlength="500" placeholder="House / flat, street, locality or landmark"
-                                            required></textarea>
-                                    </div>
+                                     <div class="form-field">
+    <label for="customerAddress">Full Address</label>
+
+    <textarea
+        id="customerAddress"
+        name="address"
+        autocomplete="street-address"
+        rows="2"
+        maxlength="500"
+        placeholder="House / flat, street, locality or landmark"
+        required
+    ></textarea>
+</div>
                                     <div class="econ-contact-grid"><!-- PIN CODE & CITY -->
 <div class="econ-pincode-city-grid">
 
@@ -979,11 +960,10 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                                     <!-- CONSENT -->
                                     <label class="whatsapp-check">
 
-                                        <input type="checkbox" name="whatsapp" checked>
+                                        <input type="checkbox" name="whatsapp">
 
                                         <span>
-                                            I agree to receive kitchen requirement details
-                                            and related follow-ups on WhatsApp.
+                                             I agree to receive my kitchen estimate on WhatsApp.
                                         </span>
 
                                     </label>
@@ -995,11 +975,6 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                                         <i class="fa-brands fa-whatsapp"></i>
 
                                     </button>
-
-                                    <p class="privacy-note">
-                                        We’ll use your details to respond to your
-                                        kitchen requirement.
-                                    </p>
 
                                     <p id="formMessage" class="form-message" role="alert" aria-live="polite">
                                     </p>
@@ -1097,14 +1072,14 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
                                     —
                                 </strong>
                             </div>
-                            <div class="result-detail-row">
-                                <span>
-                                    Making Preference
-                                </span>
-                                <strong id="resultFinish">
-                                    —
-                                </strong>
-                            </div>
+                            <div class="result-detail-row" id="makingResultRow">
+    <span>
+        Making Preference
+    </span>
+    <strong id="resultFinish">
+        —
+    </strong>
+</div>
                             <div class="result-detail-row" hidden>
                                 <span>
                                     Request ID
@@ -1170,7 +1145,7 @@ body.estimator-body:has(#estimateResult.active) .estimator-page { padding-bottom
         })();
     </script>
 
-    <script type="module" src="/assets/js/getEstimate.js?v=20261203-location-v2">
+    <script type="module" src="/assets/js/getEstimate.js?v=20261207-clean-v4">
     </script>
 
     <script src="/assets/js/translator.js"></script>
